@@ -1,70 +1,199 @@
-# Getting Started with Create React App
+# Branch Watch 🏢
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+> A lightweight field supervision log for tracking branch visits, statuses, and notes — all stored locally in your browser.
 
-## Available Scripts
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&style=flat-square)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2022-F7DF1E?logo=javascript&logoColor=black&style=flat-square)
+![CSS](https://img.shields.io/badge/CSS-Vanilla-1572B6?logo=css3&logoColor=white&style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 📋 Overview
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+**Branch Watch** is a single-page React application designed for field supervisors and managers who need a quick, friction-free way to log and track branch visits. It replaces messy spreadsheets or paper logs with a clean, colour-coded interface that works entirely offline — no backend, no accounts, no friction.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+All visit records are persisted in the browser's `localStorage`, so your data survives page refreshes and browser restarts.
 
-### `npm test`
+---
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## ✨ Features
 
-### `npm run build`
+| Feature | Description |
+|---|---|
+| **Live Stats Dashboard** | At-a-glance counters for Total, Visited, Pending, and Issue entries |
+| **Visit Logging Form** | Add entries with branch name, date, status, and an optional note |
+| **Status Badges** | Colour-coded `Visited` (green), `Pending` (amber), and `Issue` (red) labels |
+| **Filter Bar** | Instantly filter the visit list by status: All · Visited · Pending · Issue |
+| **Delete Individual Entries** | Remove any single visit record with one click |
+| **Clear All** | Wipe the entire log with a confirmation guard |
+| **Persistent Storage** | Data is saved to `localStorage` — survives refreshes and restarts |
+| **Responsive Layout** | Adapts to mobile screens (≤ 480 px); stat grid collapses to 2 columns |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 🗂️ Project Structure
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```
+supervision/
+├── public/
+│   ├── index.html          # HTML shell
+│   ├── manifest.json       # PWA manifest
+│   └── ...
+└── src/
+    ├── components/
+    │   ├── FilterBar.jsx   # Status filter pill buttons (All / Visited / Pending / Issue)
+    │   ├── Stats.jsx       # Summary stat tiles (Total, Visited, Pending, Issue)
+    │   ├── VisitForm.jsx   # Add-visit form (branch, date, status, note)
+    │   ├── VisitItem.jsx   # Single visit card with status rail and badge
+    │   └── VisitList.jsx   # Renders the list of VisitItem cards
+    ├── App.js              # Root component — state, filtering, and handlers
+    ├── App.css             # All styles (design tokens, layout, components)
+    └── index.js            # React entry point
+```
 
-### `npm run eject`
+---
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 🧱 Component Architecture
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```
+App
+├── Stats          ← receives filtered visits for live counts
+├── FilterBar      ← controls active filter; lifts state up to App
+├── VisitForm      ← controlled form; emits new visit object to App
+├── [Clear All]    ← inline button, calls handleClearAll
+└── VisitList
+    └── VisitItem  ← renders one visit card; emits delete event to App
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+State is lifted to `App.js`. Child components are **stateless** (except `VisitForm`, which owns its own input state locally before submission).
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+---
 
-## Learn More
+## 🎨 Design System
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The UI is built with **Vanilla CSS** using CSS custom properties defined in `:root`:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Token | Value | Usage |
+|---|---|---|
+| `--bg` | `#eef1f5` | Page background |
+| `--surface` | `#ffffff` | Cards & form background |
+| `--ink` | `#1e2a38` | Primary text |
+| `--ink-soft` | `#5b6b7c` | Secondary / muted text |
+| `--accent` | `#2c5ba0` | Buttons, active filter pill |
+| `--visited` | `#2f8f5b` | Visited status colour (green) |
+| `--pending` | `#c08a1e` | Pending status colour (amber) |
+| `--issue` | `#c44536` | Issue status colour (red) |
 
-### Code Splitting
+**Typography** is powered by Google Fonts:
+- **Space Grotesk** — headings and section titles
+- **IBM Plex Sans** — body text and inputs
+- **IBM Plex Mono** — stat numbers, badges, and dates
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+---
 
-### Analyzing the Bundle Size
+## 🚀 Getting Started
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+### Prerequisites
 
-### Making a Progressive Web App
+- [Node.js](https://nodejs.org/) v16 or later
+- npm (bundled with Node.js)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+### Installation
 
-### Advanced Configuration
+```bash
+# 1. Clone the repository
+git clone https://github.com/Olamilekan-oluwayomi/Branch-watch-app.git
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+# 2. Navigate into the project folder
+cd Branch-watch-app
 
-### Deployment
+# 3. Install dependencies
+npm install
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Running Locally
 
-### `npm run build` fails to minify
+```bash
+npm start
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Opens [http://localhost:3000](http://localhost:3000) in your default browser. The page hot-reloads on every file save.
+
+### Building for Production
+
+```bash
+npm run build
+```
+
+Creates an optimised, minified bundle in the `build/` folder, ready to deploy to any static host (Netlify, Vercel, GitHub Pages, etc.).
+
+### Running Tests
+
+```bash
+npm test
+```
+
+Launches the test runner in interactive watch mode using React Testing Library and Jest.
+
+---
+
+## 🔄 Data Flow
+
+```
+VisitForm
+  │  submits new visit object { id, branch, date, status, note }
+  ▼
+App.js  ──── useState: log[]  ──── useEffect: localStorage.setItem
+  │                                ▲
+  │  passes filtered visits        │ hydrates on mount
+  ▼                                │
+Stats / FilterBar / VisitList     localStorage.getItem("branchWatchLog")
+```
+
+1. On mount, `App` reads `branchWatchLog` from `localStorage` to hydrate state.
+2. Every time `log` changes, `useEffect` serialises and writes it back.
+3. `FilterBar` sets a `filterBy` string in `App`; `App` computes `filterBranch` before passing it to `Stats` and `VisitList`.
+
+---
+
+## 📱 Responsive Behaviour
+
+| Breakpoint | Stats grid | Form fields |
+|---|---|---|
+| > 480 px | 4 columns | Single row |
+| ≤ 480 px | 2 columns | Stacked column |
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Version | Purpose |
+|---|---|---|
+| React | 19.x | UI framework |
+| React DOM | 19.x | DOM rendering |
+| React Scripts | 5.0.1 | CRA build toolchain |
+| React Testing Library | 16.x | Component testing |
+| Jest DOM | 6.x | DOM matchers for tests |
+| Web Vitals | 2.x | Performance metrics |
+| Google Fonts | — | Typography (Space Grotesk, IBM Plex) |
+
+---
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create a feature branch: `git checkout -b feature/your-feature-name`
+3. Commit your changes: `git commit -m "feat: add your feature"`
+4. Push to the branch: `git push origin feature/your-feature-name`
+5. Open a Pull Request
+
+---
+
+## 📄 License
+
+This project is open-source and available under the [MIT License](LICENSE).
+
+---
+
+<p align="center">Built with ☕ and React</p>
